@@ -133,14 +133,15 @@ const L=[['Conjunto Juno',[['Top Alabama Juno',195,'topjuno'],['Shorts Alabama J
 ['Conjunto Azul Marinho',[['Top Alabama Azul Marinho',195,'top-seamless-alabama-azul-marinho'],['Shorts Alabama Azul Marinho',150,'shorts-seamless-alabama-azul-marinho']]],
 ['Mouse Two com macaquinho',[['Puffer Mouse Two',859,'jacketmousetwo'],A]],
 ['Conjunto Cinza Griz',[['Top Alabama Cinza Griz',195,'top-seamless-alabama-cinza-griz'],['Shorts Alabama Cinza Griz',150,'shorts-seamless-alabama-cinza-griz']]]];
-const $=i=>document.getElementById(i),w=$('walk'),R=n=>'R$ '+n.toLocaleString('pt-BR');let c=-1;
+const $=i=>document.getElementById(i),w=$('walk'),R=n=>'R$ '+n.toLocaleString('pt-BR');let c=-1,lock=0;
 w.innerHTML=L.map((l,i)=>`<button aria-label="${l[0]}"><img src="look-${i+1}.jpg" alt=""></button>`).join('');
 const B=[...w.children];
 const show=i=>{if(i===c)return;c=i;B.forEach((b,k)=>b.classList.toggle('on',k===i));const t=L[i][1].reduce((a,x)=>a+x[1],0);
 $('lname').textContent=L[i][0];$('litems').innerHTML=L[i][1].map(x=>`<li><a href="${P+x[2]}/">${x[0]}</a><span>${R(x[1])}</span></li>`).join('');$('lsum').textContent=R(t);$('lship').textContent=t>900?'Com frete grátis':''};
-const go=(i,m)=>{i=(i+L.length)%L.length;w.scrollTo({left:B[i].offsetLeft+B[i].offsetWidth/2-w.clientWidth/2,behavior:m||(matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth')})};
-w.addEventListener('scroll',()=>{const m=w.scrollLeft+w.clientWidth/2;let k=0,d=1e9;B.forEach((b,i)=>{const e=Math.abs(b.offsetLeft+b.offsetWidth/2-m);if(e<d){d=e;k=i}});show(k)},{passive:true});
+const go=(i,m)=>{i=(i+L.length)%L.length;show(i);lock=Date.now()+900;w.scrollTo({left:B[i].offsetLeft+B[i].offsetWidth/2-w.clientWidth/2,behavior:m||(matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth')})};
+w.addEventListener('scroll',()=>{if(Date.now()<lock)return;const m=w.scrollLeft+w.clientWidth/2;let k=0,d=1e9;B.forEach((b,i)=>{const e=Math.abs(b.offsetLeft+b.offsetWidth/2-m);if(e<d){d=e;k=i}});show(k)},{passive:true});
 B.forEach((b,i)=>b.onclick=()=>go(i));$('prev').onclick=()=>go(c-1);$('next').onclick=()=>go(c+1);
+for(const e of ['pointerdown','wheel','touchstart'])w.addEventListener(e,()=>lock=0,{passive:true});
 w.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(c+d)}});
 show(1);const start=()=>go(c,'instant');start();addEventListener('load',start);addEventListener('resize',start);
 }</script>
