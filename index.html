@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>IA para a RAWIN</title>
+<meta name="description" content="Como a RAWIN pode usar IA na loja e no Instagram.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--wood:#24120d;--lime:#d3dc1f;--cream:#f3eee4;--ink:#17100d}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--wood);color:var(--ink);font:16px/1.6 Poppins,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,68px)}h2{font-size:clamp(34px,4.6vw,56px)}h3{font-size:19px;line-height:1.3}
+p{max-width:62ch}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}.in{max-width:1200px;margin:auto}
+.hero{position:relative;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(180deg,#1a0c0899 0,#1a0c0800 24%,#1a0c0800 34%,#1a0c08d9 62%,#1a0c08 100%),url(hero.jpg) 50% 12%/cover;padding:28px max(5vw,18px) clamp(36px,5vw,64px)}
+.hero>*{width:100%;max-width:1200px;margin-inline:auto}.logo{width:132px;filter:invert(1)}
+.hero h1{max-width:15ch}.hero p{margin-top:16px;font-size:clamp(17px,1.6vw,20px);max-width:48ch}
+.picks{background:var(--cream)}.trio{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(16px,2.4vw,32px);margin-top:40px;align-items:end}
+.trio a{text-decoration:none;display:block}.trio .im{overflow:hidden;border-radius:14px}
+.trio img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;transition:transform .5s}.trio a:hover img{transform:scale(1.04)}
+.trio h3{margin-top:16px;font-size:clamp(18px,2vw,24px);letter-spacing:-.02em}
+.tag{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:99px;font-size:14px;font-weight:600;background:#e2dacb}
+.tag.go{background:var(--lime)}.tag.no{background:var(--wood);color:#fff}
+.lime{background:var(--lime)}.wood{background:var(--wood);color:var(--cream)}.cream{background:var(--cream)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);align-items:center}
+.say{font-size:clamp(18px,1.7vw,21px);line-height:1.5;margin-top:20px}
+.pair{position:relative;padding:0 18% 12% 0}.pair>img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+.phone{border:7px solid #0d0705;border-radius:30px;overflow:hidden;background:#0d0705;box-shadow:0 24px 50px #0006}
+.phone img{width:100%}.pair .phone{position:absolute;right:0;bottom:0;width:46%}
+.cap{font-size:14px;margin-top:14px;opacity:.85}
+.facts{margin-top:32px;display:grid;gap:18px}.facts div{border-top:1.5px solid currentColor;padding-top:12px}
+dt{font-weight:600;font-size:18px}dd{margin-top:2px;max-width:62ch}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px}
+.plans div{background:var(--ink);color:#fff;border-radius:14px;padding:20px}.plans b{display:block;font-size:clamp(24px,2.6vw,34px);line-height:1.1;letter-spacing:-.03em}.plans span{display:block;margin-top:8px;font-size:15px}
+.live{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:56px;background:#17100d;color:var(--cream);border-radius:20px;padding:clamp(22px,3.4vw,44px)}
+.live p{margin-top:12px}
+.dm{background:#fff;color:#17100d;border-radius:26px;padding:20px;max-width:400px;margin-inline:auto;font-size:15px;line-height:1.45}
+.dm header{display:flex;align-items:center;gap:10px;font-weight:600;padding-bottom:14px;border-bottom:1px solid #e6e1d8}.dm header img{width:46px}
+.b{border-radius:18px;padding:10px 14px;margin-top:12px;width:fit-content;max-width:86%}.b.me{background:var(--lime);margin-left:auto}.b.they{background:#efebe3}
+.item{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}.item img{width:84px;height:100px;object-fit:cover;object-position:60% 30%;border-radius:10px}.item b{display:block}
+.btn{display:block;margin-top:12px;background:#17100d;color:#fff;text-align:center;border-radius:10px;padding:9px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:end}
+.small{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.steps li{border-top:2px solid var(--lime);padding-top:16px}.steps p{margin-top:6px;color:#d8cdc0}
+.last{background:linear-gradient(90deg,#24120df7 35%,#24120d99),url(art.jpg) 50% 35%/cover;color:var(--cream)}
+.note{font-size:14px;margin-top:56px;max-width:90ch;color:#d8cdc0}
+@media(max-width:820px){.split,.small{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.small .phone{max-width:220px}.hero{background-position:0 0,38% 0}}
+@media(max-width:600px){.trio{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.trio a:first-child{grid-column:1/-1}.trio a:first-child img{aspect-ratio:1}.live{grid-template-columns:minmax(0,1fr)}.live .phone{max-width:190px}.hero{min-height:680px}.duo{grid-template-columns:minmax(0,1fr)}.duo .dm{width:100%}.duo .phone{width:170px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trio img{transition:none}}
+</style></head><body>
+<header class="hero"><div><img class="logo" src="logo.png" alt="Rawin"></div>
+<div><h1>Como a RAWIN pode vender mais com IA</h1><p>Três ideias que estão circulando no Instagram, analisadas para a sua loja: uma para começar já, uma para testar e uma para deixar de lado.</p></div></header>
+<main>
+<section class="band picks"><div class="in"><h2>O que vimos nos vídeos</h2>
+<nav class="trio" aria-label="Ideias analisadas">
+<a href="#provador"><div class="im"><img src="print-2.jpg" alt="Print do vídeo: provador virtual aberto sobre uma loja de roupas"></div><h3>Provador virtual</h3><span class="tag go">Comece por aqui</span></a>
+<a href="#instagram"><div class="im"><img src="print-1.jpg" alt="Print do vídeo: Claude e Instagram, com o texto A nova mina de ouro"></div><h3>Claude no Instagram</h3><span class="tag">Teste depois</span></a>
+<a href="#contatos"><div class="im"><img src="print-3.jpg" alt="Print do vídeo: conector Mailerfind sendo adicionado ao Claude"></div><h3>Extração de contatos</h3><span class="tag no">Não use</span></a>
+</nav></div></section>
+
+<section class="band lime" id="provador"><div class="in"><div class="split">
+<figure><div class="pair"><img src="perf.jpg" alt="Modelo com conjunto Alabama da linha Rawin Performance"><div class="phone"><img src="print-5.jpg" alt="Print do vídeo: roupa trocada por IA em tempo real"></div></div>
+<figcaption class="cap">Linha Performance da RAWIN e print do vídeo de Leo Becker. <a href="https://www.instagram.com/p/DdrNOXCzARa/">Ver o vídeo</a></figcaption></figure>
+<div><h2>Provador virtual na página do produto</h2>
+<p class="say">O cliente envia uma foto e se vê com a peça antes de comprar. Para uma puffer de R$ 859, ver no próprio corpo pode ser o que falta para decidir.</p>
+<dl class="facts"><div><dt>Já existe para a Nuvemshop</dt><dd>Não precisa programar. O <a href="https://www.nuvemshop.com.br/loja-aplicativos-nuvem/splusvton">Provador Virtual da SPlus</a> coloca o botão “Experimentar” nas páginas de produto.</dd></div>
+<div><dt>Onde testar primeiro</dt><dd>Nas puffers Mouse One e Mouse Two e no macaquinho Alabama Juno, em que cor e modelagem pesam na escolha.</dd></div>
+<div><dt>O que observar</dt><dd>O app da SPlus ainda não tem avaliações. O <a href="https://www.nuvemshop.com.br/loja-aplicativos-nuvem/clostech">Clostech</a> tem nota 4,5 em 17 avaliações e sugere o tamanho, mas custa a partir de US$ 99 por mês depois de 10 dias grátis.</dd></div></dl></div></div>
+<div class="plans" aria-label="Planos do Provador Virtual da SPlus"><div><b>Grátis</b><span>15 provas por mês</span></div><div><b>R$ 99</b><span>100 provas por mês</span></div><div><b>R$ 199</b><span>400 provas por mês</span></div><div><b>R$ 399</b><span>1.000 provas por mês</span></div></div>
+<p class="cap">Planos do Provador Virtual da SPlus. A imagem é gerada por IA e não garante o caimento real.</p>
+<div class="live"><div class="phone"><img src="print-2.jpg" alt="Print do vídeo: prova de roupa ao vivo pela webcam"></div><div><h3>E a versão ao vivo do vídeo?</h3><p>Ela troca a roupa em tempo real pela câmera, com o modelo Lucy 2.5, da Decart. Causa impacto, mas exige desenvolvimento próprio e custa cerca de <a href="https://docs.platform.decart.ai/getting-started/pricing">US$ 0,02</a> a <a href="https://fal.ai/models/decart/lucy-2-5/realtime/llms.txt">US$ 0,04 por segundo</a>. Uma prova de 30 segundos sai entre US$ 0,60 e US$ 1,20.</p><p>Faz mais sentido como ação especial: lançamento de drop, pop-up ou evento, com um espelho digital para o público experimentar.</p></div></div>
+</div></section>
+
+<section class="band wood" id="instagram"><div class="in split">
+<div><h2>Claude no Instagram</h2>
+<p class="say">Quem comenta em um post recebe o link da peça no direct, na hora. A ferramenta do vídeo é o Chatfyre, que também pode ser comandado pelo Claude.</p>
+<dl class="facts"><div><dt>Quanto custa</dt><dd><a href="https://chatfyre.com/precos">R$ 97 por mês</a> no plano Solo, sem teste grátis e sem fidelidade. É menos que um shorts Alabama, de R$ 150.</dd></div>
+<div><dt>Vendas sem ligação automática</dt><dd>O relatório de vendas só se conecta à Hotmart, Kiwify e Cakto. Na Nuvemshop, use um cupom exclusivo, como DROP10, para saber o que veio dali.</dd></div>
+<div><dt>Privacidade</dt><dd>A ferramenta acessa as mensagens do perfil. A empresa informa usar a API oficial da Meta e <a href="https://chatfyre.com/privacidade">permite liberar só a leitura</a> para o Claude.</dd></div>
+<div><dt>A promessa do vídeo</dt><dd>O salto de 12 mil para 163 mil seguidores não vem com prova. Espere atendimento mais rápido, não esse crescimento.</dd></div></dl></div>
+<figure><div class="duo"><div class="dm"><header><img src="logo.png" alt="">rawin.art</header>
+<div class="b me">JUNO</div><div class="b they">Oi! Aqui está o macaquinho que você pediu.</div>
+<div class="b they"><div class="item" style="margin-top:0"><img src="perf.jpg" alt=""><div><b>Macaquinho Alabama Juno</b>R$ 275,00</div></div><span class="btn">Ver na loja</span></div>
+<div class="b they">Use DROP10 no carrinho.</div></div>
+<div class="phone"><img src="print-4.jpg" alt="Print do vídeo: cadastro do conector Chatfyre no Claude"></div></div>
+<figcaption class="cap">Simulação de conversa; foto ilustrativa e cupom de exemplo. O celular mostra um print do vídeo de @rendanoautomatico7. <a href="https://www.instagram.com/p/Dg9uUczRmHT/">Ver o vídeo</a></figcaption></figure>
+</div></section>
+
+<section class="band cream" id="contatos"><div class="in small">
+<figure><div class="phone"><img src="print-6.jpg" alt="Print do vídeo: tela com o texto Extraindo leads"></div><figcaption class="cap">Print do vídeo de Fellipe Sales. <a href="https://www.instagram.com/p/Dg8az6NTmmO/">Ver o vídeo</a></figcaption></figure>
+<div><h2>Extração de contatos: melhor não</h2>
+<p class="say">O Mailerfind copia e-mails e telefones de quem segue outra marca, para você enviar ofertas. Para a RAWIN, o risco é maior que o ganho.</p>
+<dl class="facts"><div><dt>Risco legal</dt><dd>A LGPD também protege dados públicos, e a ANPD já <a href="https://www.tabnews.com.br/NewsletterOficial/anpd-alerta-que-web-scraping-de-dados-pessoais-viola-lgpd">alertou sobre esse tipo de coleta</a>.</dd></div>
+<div><dt>Risco para a marca</dt><dd>Uma marca de peças exclusivas perde valor quando chega como spam.</dd></div>
+<div><dt>Não é infinito</dt><dd>A <a href="https://mailerfind.com/pricing/">própria empresa</a> estima achar e-mail em 9% a 45% dos perfis consultados.</dd></div>
+<div><dt>O que fazer no lugar</dt><dd>Uma lista de acesso antecipado aos drops. Quem entra quer receber, e a lista é sua.</dd></div></dl></div>
+</div></section>
+</main>
+<footer class="band last"><div class="in"><h2>Próximos passos</h2>
+<ol class="steps"><li><h3>Instalar o provador grátis</h3><p>Testar com fotos reais nas puffers e no macaquinho, e conferir se a estampa sai fiel.</p></li>
+<li><h3>Medir por 30 dias</h3><p>Contar provas, vendas e trocas das peças que têm o botão.</p></li>
+<li><h3>Automatizar um Reel</h3><p>No próximo drop, testar uma palavra-chave e um cupom só desse post.</p></li></ol>
+<p class="note">Análise feita a partir dos vídeos e das informações públicas de cada empresa, consultadas em 15 de dezembro de 2026. As ferramentas ainda não foram testadas na loja. Preços podem mudar. Os prints pertencem aos autores dos vídeos. Esta página não substitui orientação jurídica.</p></div></footer>
+</body></html>
